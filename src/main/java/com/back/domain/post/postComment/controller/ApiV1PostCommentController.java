@@ -87,11 +87,10 @@ public class ApiV1PostCommentController {
             @PathVariable int id,
             @RequestBody @Valid PostCommentModifyReqBody reqBody
     ) {
-        Member actor = memberService.findByUsername("user1").get(); // 임시로 작성자를 user1로 지정
         Post post = postService.findById(postId).get();
         PostComment postComment = post.findCommentById(id).get();
 
-        postService.modifyComment(actor, postComment, reqBody.content);
+        postService.modifyComment(postComment, reqBody.content);
 
         return new RsData<>(
                 "200-1",
@@ -114,9 +113,10 @@ public class ApiV1PostCommentController {
             @PathVariable int postId,
             @Valid @RequestBody PostCommentWriteReqBody reqBody
     ) {
+        Member author = memberService.findByUsername("user1").get(); // 임시로 작성자를 user1로 지정
         Post post = postService.findById(postId).get();
 
-        PostComment postComment = postService.writeComment(post, reqBody.content);
+        PostComment postComment = postService.writeComment(author, post, reqBody.content);
 
         postService.flush();
 
