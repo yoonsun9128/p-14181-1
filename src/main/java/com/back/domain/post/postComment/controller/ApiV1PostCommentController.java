@@ -1,5 +1,7 @@
 package com.back.domain.post.postComment.controller;
 
+import com.back.domain.member.member.entity.Member;
+import com.back.domain.member.member.service.MemberService;
 import com.back.domain.post.post.entity.Post;
 import com.back.domain.post.post.service.PostService;
 import com.back.domain.post.postComment.dto.PostCommentDto;
@@ -22,6 +24,7 @@ import java.util.List;
 @Tag(name = "ApiV1PostCommentController", description = "API 댓글 컨트롤러")
 public class ApiV1PostCommentController {
     private final PostService postService;
+    private final MemberService memberService;
 
     @GetMapping
     @Transactional(readOnly = true)
@@ -84,10 +87,11 @@ public class ApiV1PostCommentController {
             @PathVariable int id,
             @RequestBody @Valid PostCommentModifyReqBody reqBody
     ) {
+        Member actor = memberService.findByUsername("user1").get(); // 임시로 작성자를 user1로 지정
         Post post = postService.findById(postId).get();
         PostComment postComment = post.findCommentById(id).get();
 
-        postService.modifyComment(postComment, reqBody.content);
+        postService.modifyComment(actor, postComment, reqBody.content);
 
         return new RsData<>(
                 "200-1",
