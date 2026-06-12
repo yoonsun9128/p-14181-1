@@ -6,6 +6,9 @@ import java.time.LocalDateTime;
 
 public record PostCommentDto(
         int id,
+        int authorId,
+        String authorName,
+        int postId,
         LocalDateTime createDate,
         LocalDateTime modifyDate,
         String content
@@ -13,6 +16,9 @@ public record PostCommentDto(
     public PostCommentDto(PostComment postComment) {
         this(
                 postComment.getId(),
+                postComment.getAuthor().getId(),
+                postComment.getAuthor().getNickname(),
+                postComment.getPost().getId(),
                 postComment.getCreateDate(),
                 postComment.getModifyDate(),
                 postComment.getContent()
